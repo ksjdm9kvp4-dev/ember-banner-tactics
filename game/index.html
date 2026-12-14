@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Banner Tactics</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="banner-mark" aria-hidden="true"></div>
+      <div>
+        <h1>EMBER BANNER</h1>
+        <p>turn-based tactics of the ash ford</p>
+      </div>
+    </div>
+    <div id="battle-status">
+      <div class="status-chip"><span>MAP</span><strong id="map-name">Ember Ford</strong></div>
+      <div class="status-chip"><span>ROUND</span><strong id="round-num">1</strong></div>
+      <div class="status-chip objective"><span>OBJECTIVE</span><strong id="objective">Rout the ash raiders</strong></div>
+      <div class="status-chip"><span>ENEMIES LEFT</span><strong id="enemies-left">6</strong></div>
+    </div>
+    <div id="top-actions">
+      <button id="sound-btn" class="ghost-btn" title="Toggle sound">SOUND ON</button>
+      <button id="restart-btn" class="ghost-btn" title="Restart this map">RESTART</button>
+      <button id="help-btn" class="ghost-btn" title="How to play">HOW TO PLAY</button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <section id="board-wrap">
+      <div id="turn-order-bar">
+        <span id="turn-order-label">TURN ORDER</span>
+        <div id="turn-order"></div>
+        <span id="phase-banner">YOUR MOVE</span>
+      </div>
+      <div id="canvas-holder">
+        <canvas id="board" width="864" height="648"></canvas>
+        <div id="big-banner" class="hidden"><span id="big-banner-text">ENEMY PHASE</span></div>
+        <div id="end-overlay" class="hidden">
+          <div id="end-card">
+            <p id="end-kicker">BATTLE WON</p>
+            <h2 id="end-title">The ford is ours</h2>
+            <p id="end-text"></p>
+            <div id="end-stats"></div>
+            <button id="end-btn">MARCH ON</button>
+          </div>
+        </div>
+        <div id="help-overlay" class="hidden">
+          <div id="help-card">
+            <h2>How to play</h2>
+            <ul>
+              <li><b>Turn order:</b> every unit acts once per round, fastest first. The strip above the map shows who is next.</li>
+              <li><b>Move:</b> blue tiles are where the active unit can go. Click one, or use arrow keys + Enter.</li>
+              <li><b>Attack:</b> red tiles are weapon range. Hover an enemy to preview damage, hit chance and counterattack, then click to strike.</li>
+              <li><b>Terrain:</b> forest gives +2 defence and dodging, hills give +1 attack and +1 range to archers and mages, forts heal. Water blocks everyone.</li>
+              <li><b>Abilities:</b> each class has one special skill with a cooldown. Facing and flanking matter: attack from behind for +25% damage.</li>
+              <li><b>Keys:</b> arrows/WASD move cursor, Enter confirm, Esc undo move, Space wait, Q ability.</li>
+            </ul>
+            <button id="help-close">TO BATTLE</button>
+          </div>
+        </div>
+      </div>
+      <div id="hint-bar"><span id="hint-text">Select a blue tile to move.</span><span id="cursor-info"></span></div>
+    </section>
+
+    <aside id="sidebar">
+      <section class="panel" id="active-panel">
+        <h3 id="active-title">ACTIVE UNIT</h3>
+        <div id="active-body"></div>
+        <div id="action-row">
+          <button id="ability-btn" class="action-btn">ABILITY</button>
+          <button id="wait-btn" class="action-btn">WAIT</button>
+          <button id="undo-btn" class="action-btn">UNDO MOVE</button>
+        </div>
+      </section>
+      <section class="panel" id="preview-panel">
+        <h3>COMBAT PREVIEW</h3>
+        <div id="preview-body"><p class="muted">Hover an enemy inside the red range to see damage, hit chance and the counterattack before you commit.</p></div>
+      </section>
+      <section class="panel" id="terrain-panel">
+        <h3>TERRAIN</h3>
+        <div id="terrain-body"><p class="muted">Hover any tile to inspect its ground.</p></div>
+      </section>
+      <section class="panel grow" id="log-panel">
+        <h3>BATTLE LOG</h3>
+        <div id="battle-log"></div>
+      </section>
+    </aside>
+  </main>
+  <footer id="footbar">
+    <span>Mouse or keyboard &middot; blue = move &middot; red = weapon range &middot; gold = ability</span>
+    <span>Defeat every raider to take the map. Lose your whole banner and the ford falls.</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
